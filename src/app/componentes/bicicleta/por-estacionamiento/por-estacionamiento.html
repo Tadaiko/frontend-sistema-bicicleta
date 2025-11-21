@@ -1,0 +1,49 @@
+<div class="container mt-4">
+    <h2>Listar Bicicletas por Estacionamiento</h2>
+
+    <form [formGroup]="busquedaForm" (ngSubmit)="buscarBicicletas()" class="mb-4 p-3 border rounded">
+        <div class="input-group">
+            <input type="text" 
+                   class="form-control" 
+                   placeholder="Identificador del Establecimiento"
+                   formControlName="identificadorEstablecimiento">
+            <button class="btn btn-primary" type="submit" [disabled]="busquedaForm.invalid">
+                <i class="bi bi-search"></i> Buscar Bicicletas
+            </button>
+        </div>
+        <small *ngIf="busquedaForm.get('identificadorEstablecimiento')?.invalid && busquedaForm.get('identificadorEstablecimiento')?.touched" class="text-danger">
+            Debe ingresar un identificador válido (solo números).
+        </small>
+    </form>
+
+    <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+    <div *ngIf="mensajeInfo && !mensajeError" class="alert alert-info">{{ mensajeInfo }}</div>
+
+    <div *ngIf="bicicletas.length > 0">
+        <h4 class="mt-4">Resultados de Bicicletas</h4>
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID Bicicleta</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Color</th>
+                    <th>Fecha Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let bici of bicicletas">
+                    <td>{{ bici.identificador }}</td> 
+                    <td>{{ bici.marca }}</td>
+                    <td>{{ bici.modelo }}</td>
+                    <td>{{ bici.color }}</td>
+                    <td>{{ bici.fechaRegistro | date: 'short' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button class="btn btn-secondary mt-3" (click)="volver()">
+        <i class="bi bi-house"></i> Volver al Menú Principal
+    </button>
+</div>

@@ -1,0 +1,48 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Listado de Establecimientos</h2>
+        <button class="btn btn-primary" [routerLink]="['/establecimiento/crear']">
+            <i class="bi bi-plus-circle"></i> Crear Nuevo Establecimiento
+        </button>
+    </div>
+
+    <div *ngIf="mensajeError" class="alert alert-danger">{{ mensajeError }}</div>
+
+    <table class="table table-striped table-hover" *ngIf="establecimientos.length > 0">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Capacidad</th>
+                <th>Fecha de Registro</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let est of establecimientos">
+                <td>{{ est.identificador }}</td>
+                <td>{{ est.nombre }}</td>
+                <td>{{ est.direccion }}</td>
+                <td>{{ est.capacidad }}</td>
+                <td>{{ est.fechaRegistro | date: 'mediumDate' }}</td> 
+                <td>
+                    <a class="btn btn-sm btn-warning me-2" [routerLink]="['/establecimiento/editar', est._id]">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <button class="btn btn-sm btn-danger" (click)="eliminarEstablecimiento(est._id)">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div *ngIf="establecimientos.length === 0 && !mensajeError" class="alert alert-info">
+        No hay establecimientos registrados.
+    </div>
+
+    <button class="btn btn-secondary mt-3" (click)="volver()">
+        <i class="bi bi-house"></i> Volver al Menú Principal
+    </button>
+</div>
